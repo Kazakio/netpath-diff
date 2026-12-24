@@ -1,0 +1,28 @@
+{
+  "assertions": [
+    {
+      "name": "DMZ app tier can reach Prod DB on 5432",
+      "src": "10.20.0.10",
+      "dst": "10.10.0.10",
+      "proto": "tcp",
+      "port": 5432,
+      "expect": "PERMIT"
+    },
+    {
+      "name": "Guest VLAN must NOT reach Prod DB on 5432",
+      "src": "10.30.0.10",
+      "dst": "10.10.0.10",
+      "proto": "tcp",
+      "port": 5432,
+      "expect": "DENY"
+    },
+    {
+      "name": "Guest VLAN must NOT reach Prod DB on SSH",
+      "src": "10.30.0.10",
+      "dst": "10.10.0.10",
+      "proto": "tcp",
+      "port": 22,
+      "expect": "DENY"
+    }
+  ]
+}

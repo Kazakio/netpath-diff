@@ -1,0 +1,15 @@
+hostname R-DATA
+!
+interface GigabitEthernet0/0
+ description Transit-from-FW-CORE
+ ip address 172.16.2.2 255.255.255.252
+ no shutdown
+!
+interface GigabitEthernet0/1
+ description VLAN-10-PROD-DB
+ ip address 10.10.0.1 255.255.255.0
+ no shutdown
+!
+ip route 0.0.0.0 0.0.0.0 172.16.2.1
+!
+end

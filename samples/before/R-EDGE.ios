@@ -1,0 +1,28 @@
+hostname R-EDGE
+!
+interface GigabitEthernet0/0.20
+ description VLAN-20-DMZ
+ ip address 10.20.0.1 255.255.255.0
+ no shutdown
+!
+interface GigabitEthernet0/0.30
+ description VLAN-30-GUEST
+ ip address 10.30.0.1 255.255.255.0
+ ip access-group GUEST-IN in
+ no shutdown
+!
+interface GigabitEthernet0/1
+ description Transit-to-FW-CORE
+ ip address 172.16.1.1 255.255.255.252
+ no shutdown
+!
+ip route 0.0.0.0 0.0.0.0 172.16.1.2
+!
+ip access-list extended GUEST-IN
+ permit tcp 10.30.0.0 0.0.0.255 any eq 80
+ permit tcp 10.30.0.0 0.0.0.255 any eq 443
+ permit udp 10.30.0.0 0.0.0.255 any eq 53
+ permit tcp 10.30.0.0 0.0.0.255 10.10.0.0 0.0.0.255 eq 5432
+ deny ip any any
+!
+end
